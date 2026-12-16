@@ -40,6 +40,8 @@ When you send private messages, store sensitive files, or protect data at rest, 
 ```bash
 python3 AES_Implementation.py
 ```
+This script requires interactive input when run: it prompts you to choose 1 (Encryption) or 2 (Decryption), enter the plaintext or hex ciphertext, and enter the key
+
 ---
 
 ## Scope & Limitations
