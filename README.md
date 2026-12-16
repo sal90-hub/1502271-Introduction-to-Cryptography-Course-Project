@@ -1,50 +1,56 @@
-# Custom-Engineered AES-128 Cipher ⚙️
+# AES Implementation 🔐
 
-The primary objective of this project is the development of a custom-engineered memory protection system: a low-level implementation utilizing the C++ programming language on Linux. This project aims to translate the theoretical mechanics of stack frame layouts and return address verification into a functional software architecture.
+The primary objective of this project is the development of an **AES (Advanced Encryption Standard)** encryption and decryption implementation: a practical software implementation utilizing the Python programming language. This project aims to translate the theoretical mechanics of symmetric block cipher cryptography into a clear, functional software architecture. 💻
 
-In addition to protecting data, the goal is to show how separate protection modules; specifically, those detecting buffer overflows and those mitigating Return-Oriented Programming (ROP) come together to create a robust defense-in-depth system. 💻
-
----
-
-## Why This Project Exists
-
-In low-level languages like C and C++, programs manage function calls and local variables using a region of memory called the **call stack**. A **buffer overflow** happens when a program writes more data into a fixed-size buffer than it can hold, potentially overwriting adjacent data on the stack, including a function's **return address** (which tells the CPU where to jump back after a function finishes).
-
-Attackers can exploit corrupted control flow to hijack execution, including chaining existing code snippets together in **Return-Oriented Programming (ROP)** attacks. This project explores how stack-based defenses and return-address protection mechanisms work at a low level on Linux.
+In addition to encrypting and decrypting data, the goal is to show how key handling, block/cipher operations, and encoding/formatting steps come together into a structured cryptographic workflow. 🖱️
 
 ---
 
-## Repository Files
+## Why AES?
 
-* `Vulnerable.cpp` — Demonstrates a vulnerable program/scenario used to study memory corruption / buffer overflow behavior.
-* `Canary.cpp` — Focuses on stack canary-style detection for buffer overflows before control flow is hijacked.
-* `Shadow.cpp` — Focuses on shadow-stack-style return address verification/protection to help mitigate ROP/control-flow tampering.
-* `Combined.cpp` — Brings the protection mechanisms together into a combined defense-in-depth example.
+When you send private messages, store sensitive files, or protect data at rest, plaintext information can be read by anyone who gains access to it. **Symmetric encryption** solves this by using a secret key to scramble readable data (**plaintext**) into unreadable **ciphertext**, and then unscramble it back using the key.
+
+**AES (Advanced Encryption Standard)** is a widely used symmetric block cipher standard. This repository (`AES_Implementation.py`) demonstrates how AES encryption and decryption work in Python so someone learning cryptography or reviewing the codebase can follow the process step by step.
+
+---
+
+## Repository Contents
+
+* `AES_Implementation.py` — Main Python script implementing the AES encryption/decryption workflow.
 
 ---
 
 ## How the Concepts Fit Together
 
-* **Buffer Overflow Detection:** Helps catch when data overflows a stack buffer and threatens adjacent stack state or return addresses.
-* **Return Address Verification (ROP Mitigation):** Checks return targets against expected values so redirected or tampered return addresses can be spotted rather than blindly followed.
-* **Defense-in-Depth (`Combined.cpp`):** Combines multiple protective layers rather than relying on a single safeguard, so if one check is bypassed or tested separately, another layer still contributes to security.
+* **Plaintext & Secret Key:** Takes input data and a cryptographic key (adjusting key size/formatting to match the AES mode or key-schedule logic used in `AES_Implementation.py`).
+* **Encryption & Decryption Flow:** Applies block-level cryptographic transformations to turn plaintext into ciphertext and reverse the process back into readable output.
+* **Practical Code Structure:** Keeps the implementation self-contained in Python so you can run, inspect, and experiment with how inputs and outputs behave.
 
 ---
 
 ## Requirements
 
-* **Operating System:** Linux (for low-level C++ compilation and execution).
-* **Compiler:** A C++ compiler such as `g++` (`g++ --version`).
+* **Runtime:** Python 3 installed on your machine (`python3 --version`).
+* **Libraries:** Any standard library modules or third-party packages imported at the top of `AES_Implementation.py`
+
 ---
 
-## Building & Running
-
-Compile the source files with `g++`:
+## Running the Script
 
 ```bash
-g++ -std=c++17 Vulnerable.cpp -o vulnerable
-g++ -std=c++17 Canary.cpp -o canary
-g++ -std=c++17 Shadow.cpp -o shadow
-g++ -std=c++17 Combined.cpp -o combined
+python3 AES_Implementation.py
 ```
+---
+
+## Scope & Limitations
+
+Educational / Reference Implementation: Meant for learning and demonstrating AES concepts rather than acting as a audited, production-grade security library on its own.
+
+Key & Input Handling: Always review how keys, initialization vectors/nonces (if used), and padding are handled in your script; reusing keys or weak key management undermines security in real applications.
+
+---
+
+## Disclaimer
+
+This project is provided for educational and learning purposes. Do not rely on unreviewed custom or experimental cryptographic code to protect sensitive production or real-world data without using well-vetted cryptographic libraries and proper key management practices.
 ---
